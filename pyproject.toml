@@ -1,0 +1,36 @@
+[project]
+name = "proj-uv-example"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.0"
+dependencies = [
+    "numpy>=1.26.4",
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "torchaudio==2.5.1",
+    "matplotlib>=3.10.8",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.7.2",
+    "japanize-matplotlib>=1.1.3",
+    "tqdm>=4.67.3",
+    "tensorboard>=2.20.0",
+]
+# ※PyTorch 2.5.1はCUDA 12.4向けが提供されているバージョンの一例です。
+# Wikiにある 2.7.1 は現時点ではまだリリースされていない未来のバージョン（おそらくタイポ）の可能性が高いため、安定版に下げています。
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu124"},
+]
+torchvision = [
+  { index = "pytorch-cu124"},
+]
+torchaudio = [
+  { index = "pytorch-cu124"},
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
